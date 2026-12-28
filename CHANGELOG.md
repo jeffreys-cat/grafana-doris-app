@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.21 (2026-12-28)
+
+### Features
+
+* Share saved Discover queries across a Grafana organization using the new app backend.
+* Switch between English and Simplified Chinese with Grafana's language preference.
+* Configure row line limits, preview full cell values, and copy long text.
+
+### Improvements
+
+* Improve Top N results, field statistics previews, panel resizing, and keyboard accessibility in Discover.
+
 ## 1.1.20 (2026-10-20)
 
 ### 🐛 Bug Fixes
