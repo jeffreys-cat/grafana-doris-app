@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 (2026-12-28)
+
+This release promotes the Discover features shipped in 1.1.21 to the 1.2 series. Query behavior is unchanged from 1.1.21.
+
+* Explore service and severity distributions with field previews, full field statistics, and Top N aggregations.
+* Save and reopen Discover views within a Grafana organization. Persist the SQLite directory when replacing containers.
+* Use English or Simplified Chinese through Grafana's language preference, resize panels, and adjust row line limits.
+* See the [illustrated release notes](https://github.com/jeffreys-cat/grafana-doris-app/releases/tag/v1.2.0) for installation, verification, and examples.
+
 ## 1.1.21 (2026-12-28)
 
 ### Features

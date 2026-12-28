@@ -15,13 +15,25 @@ func Build() error {
 	if err := os.MkdirAll("dist/datasource", 0o755); err != nil {
 		return err
 	}
-	if err := sh.RunV("go", "mod", "vendor"); err != nil {
-		return err
-	}
-	if err := sh.RunV("git", "apply", "--directory=vendor/github.com/go-sql-driver/mysql", "internal/mysqloidc/authentication_openid_connect_client.patch"); err != nil {
+	if err := prepareVendor(); err != nil {
 		return err
 	}
 	return buildFor(runtime.GOOS, runtime.GOARCH)
+}
+
+func prepareVendor() error {
+	if err := sh.RunV("go", "mod", "vendor"); err != nil {
+		return err
+	}
+	return sh.RunV("git", "apply", "--directory=vendor/github.com/go-sql-driver/mysql", "internal/mysqloidc/authentication_openid_connect_client.patch")
+}
+
+// Coverage tests the same patched driver used by the release build.
+func Coverage() error {
+	if err := prepareVendor(); err != nil {
+		return err
+	}
+	return sh.RunV("go", "test", "-mod=vendor", "-cover", "./pkg/...")
 }
 
 // BuildAll creates the Linux binaries Grafana uses in containers plus the
